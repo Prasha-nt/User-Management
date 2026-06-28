@@ -144,23 +144,23 @@ export default function App() {
   const activeFiltersCount = Object.values(filters).filter(Boolean).length;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-slate-50">
       <Header onAddUser={() => { setSelectedUser(null); setShowUserForm(true); }} />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {actionError && (
-          <div className="mb-4">
+          <div className="mb-5">
             <ErrorAlert message={actionError} onClose={() => setActionError(null)} />
           </div>
         )}
 
-        <div className="mb-4 flex flex-wrap gap-3 items-center">
+        <div className="mb-5 flex flex-wrap gap-3 items-center">
           <SearchBar value={searchQuery} onChange={handleSearch} />
 
           <div className="relative">
             <button
               onClick={() => setShowFilterPopup(v => !v)}
-              className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg bg-white text-sm text-gray-700 hover:bg-gray-50 shadow-sm transition-colors"
+              className="flex items-center gap-2 px-4 py-2.5 border border-slate-200 rounded-xl bg-white text-sm font-medium text-slate-600 hover:bg-slate-50 shadow-sm transition-colors"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
@@ -168,7 +168,7 @@ export default function App() {
               </svg>
               Filters
               {activeFiltersCount > 0 && (
-                <span className="bg-indigo-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+                <span className="bg-violet-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">
                   {activeFiltersCount}
                 </span>
               )}
@@ -186,14 +186,14 @@ export default function App() {
           {activeFiltersCount > 0 && (
             <button
               onClick={handleClearFilters}
-              className="text-sm text-red-600 hover:text-red-800 font-medium"
+              className="text-sm text-rose-600 hover:text-rose-800 font-semibold"
             >
               Clear filters
             </button>
           )}
 
-          <span className="ml-auto text-sm text-gray-500">
-            {processedUsers.length} user{processedUsers.length !== 1 ? 's' : ''} found
+          <span className="ml-auto text-sm font-medium text-slate-500">
+            <span className="text-slate-800 font-bold">{processedUsers.length}</span> user{processedUsers.length !== 1 ? 's' : ''} found
           </span>
         </div>
 

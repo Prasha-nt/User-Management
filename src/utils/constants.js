@@ -1,4 +1,4 @@
-export const API_URL = 'https://jsonplaceholder.typicode.com/users';
+export const API_URL = import.meta.env.VITE_API_URL;
 
 export const PAGE_SIZE_OPTIONS = [5, 10, 25, 50];
 

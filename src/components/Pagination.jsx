@@ -21,83 +21,86 @@ export default function Pagination({ currentPage, totalPages, pageSize, totalIte
     return pages;
   };
 
+  const NavBtn = ({ onClick, disabled, title, children }) => (
+    <button
+      onClick={onClick}
+      disabled={disabled}
+      title={title}
+      className="w-8 h-8 flex items-center justify-center rounded-lg text-slate-500
+        hover:bg-violet-100 hover:text-violet-700 hover:scale-110 hover:shadow-sm
+        active:bg-violet-200 active:scale-90 active:text-violet-800
+        disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:bg-transparent disabled:hover:shadow-none
+        transition-all duration-150"
+    >
+      {children}
+    </button>
+  );
+
   return (
-    <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 bg-white border border-gray-200 rounded-xl px-4 py-3 shadow-sm">
-      <div className="flex items-center gap-2 text-sm text-gray-600">
-        <span>Rows per page:</span>
+    <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl px-5 py-3.5 shadow-sm">
+      <div className="flex items-center gap-3 text-sm text-slate-500">
+        <span className="font-medium">Rows per page:</span>
         <select
           value={pageSize}
           onChange={e => onPageSizeChange(Number(e.target.value))}
-          className="border border-gray-300 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+          className="border border-slate-200 rounded-lg px-2.5 py-1 text-sm text-slate-700 bg-white cursor-pointer
+            hover:border-violet-400 hover:shadow-sm hover:text-violet-700
+            focus:outline-none focus:ring-2 focus:ring-violet-500
+            active:border-violet-600
+            transition-all duration-150"
         >
           {PAGE_SIZE_OPTIONS.map(s => <option key={s} value={s}>{s}</option>)}
         </select>
-        <span className="text-gray-400">|</span>
+        <span className="text-slate-300">|</span>
         <span>
-          {startItem}–{endItem} of {totalItems}
+          <span className="font-semibold text-slate-700">{startItem}–{endItem}</span>
+          <span className="text-slate-400"> of </span>
+          <span className="font-semibold text-slate-700">{totalItems}</span>
         </span>
       </div>
 
       <div className="flex items-center gap-1">
-        <button
-          onClick={() => onPageChange(1)}
-          disabled={currentPage === 1}
-          className="p-1.5 rounded-md text-gray-500 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-          title="First page"
-        >
+        <NavBtn onClick={() => onPageChange(1)} disabled={currentPage === 1} title="First page">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
           </svg>
-        </button>
-        <button
-          onClick={() => onPageChange(currentPage - 1)}
-          disabled={currentPage === 1}
-          className="p-1.5 rounded-md text-gray-500 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-          title="Previous page"
-        >
+        </NavBtn>
+        <NavBtn onClick={() => onPageChange(currentPage - 1)} disabled={currentPage === 1} title="Previous page">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
-        </button>
+        </NavBtn>
 
         {getPageNumbers().map((page, i) =>
           page === '...' ? (
-            <span key={`dots-${i}`} className="px-2 py-1 text-sm text-gray-400">…</span>
+            <span key={`dots-${i}`} className="w-8 h-8 flex items-center justify-center text-sm text-slate-400">…</span>
           ) : (
             <button
               key={page}
               onClick={() => onPageChange(page)}
-              className={`min-w-[32px] h-8 px-2 rounded-md text-sm font-medium transition-colors ${
-                currentPage === page
-                  ? 'bg-indigo-600 text-white'
-                  : 'text-gray-600 hover:bg-gray-100'
-              }`}
+              className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-semibold transition-all duration-150
+                hover:scale-110 hover:shadow-md
+                active:scale-90
+                ${currentPage === page
+                  ? 'bg-violet-600 text-white shadow-sm shadow-violet-300 scale-105 hover:bg-violet-500 hover:shadow-violet-300 active:bg-violet-800'
+                  : 'text-slate-600 hover:bg-violet-100 hover:text-violet-700 active:bg-violet-200 active:text-violet-900'
+                }`}
             >
               {page}
             </button>
           )
         )}
 
-        <button
-          onClick={() => onPageChange(currentPage + 1)}
-          disabled={currentPage === totalPages}
-          className="p-1.5 rounded-md text-gray-500 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-          title="Next page"
-        >
+        <NavBtn onClick={() => onPageChange(currentPage + 1)} disabled={currentPage === totalPages} title="Next page">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg>
-        </button>
-        <button
-          onClick={() => onPageChange(totalPages)}
-          disabled={currentPage === totalPages}
-          className="p-1.5 rounded-md text-gray-500 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-          title="Last page"
-        >
+        </NavBtn>
+        <NavBtn onClick={() => onPageChange(totalPages)} disabled={currentPage === totalPages} title="Last page">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 5l7 7-7 7M5 5l7 7-7 7" />
           </svg>
-        </button>
+        </NavBtn>
       </div>
     </div>
   );

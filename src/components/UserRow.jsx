@@ -1,48 +1,71 @@
-const DEPT_COLORS = {
-  Engineering: 'bg-blue-100 text-blue-700',
-  IT: 'bg-indigo-100 text-indigo-700',
-  Sales: 'bg-green-100 text-green-700',
-  HR: 'bg-pink-100 text-pink-700',
-  Marketing: 'bg-orange-100 text-orange-700',
-  Finance: 'bg-yellow-100 text-yellow-700',
-  Operations: 'bg-purple-100 text-purple-700',
+const DEPT_STYLES = {
+  Engineering: 'bg-blue-50 text-blue-700 ring-1 ring-blue-200 hover:bg-blue-600 hover:text-white hover:ring-blue-600 hover:shadow-sm hover:shadow-blue-200',
+  IT:          'bg-violet-50 text-violet-700 ring-1 ring-violet-200 hover:bg-violet-600 hover:text-white hover:ring-violet-600 hover:shadow-sm hover:shadow-violet-200',
+  Sales:       'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-600 hover:text-white hover:ring-emerald-600 hover:shadow-sm hover:shadow-emerald-200',
+  HR:          'bg-pink-50 text-pink-700 ring-1 ring-pink-200 hover:bg-pink-600 hover:text-white hover:ring-pink-600 hover:shadow-sm hover:shadow-pink-200',
+  Marketing:   'bg-orange-50 text-orange-700 ring-1 ring-orange-200 hover:bg-orange-600 hover:text-white hover:ring-orange-600 hover:shadow-sm hover:shadow-orange-200',
+  Finance:     'bg-amber-50 text-amber-700 ring-1 ring-amber-200 hover:bg-amber-500 hover:text-white hover:ring-amber-500 hover:shadow-sm hover:shadow-amber-200',
+  Operations:  'bg-cyan-50 text-cyan-700 ring-1 ring-cyan-200 hover:bg-cyan-600 hover:text-white hover:ring-cyan-600 hover:shadow-sm hover:shadow-cyan-200',
 };
 
-function Avatar({ firstName, lastName }) {
+const AVATAR_COLORS = [
+  'from-violet-500 to-purple-600',
+  'from-emerald-500 to-teal-600',
+  'from-amber-500 to-orange-600',
+  'from-rose-500 to-pink-600',
+  'from-cyan-500 to-blue-600',
+  'from-indigo-500 to-violet-600',
+  'from-green-500 to-emerald-600',
+];
+
+function Avatar({ firstName, lastName, index }) {
   const initials = `${firstName[0] ?? ''}${lastName[0] ?? ''}`.toUpperCase();
-  const colors = ['bg-indigo-500', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500', 'bg-cyan-500', 'bg-violet-500'];
-  const color = colors[(firstName.charCodeAt(0) ?? 0) % colors.length];
+  const gradient = AVATAR_COLORS[index % AVATAR_COLORS.length];
   return (
-    <span className={`inline-flex items-center justify-center w-8 h-8 rounded-full text-white text-xs font-semibold flex-shrink-0 ${color}`}>
+    <span className={`inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br ${gradient} text-white text-xs font-bold flex-shrink-0 shadow-sm group-hover:scale-110 group-hover:shadow-lg group-hover:rotate-3 active:scale-95 transition-all duration-200 cursor-default select-none`}>
       {initials}
     </span>
   );
 }
 
-export default function UserRow({ user, onEdit, onDelete }) {
-  const deptClass = DEPT_COLORS[user.department] ?? 'bg-gray-100 text-gray-700';
+export default function UserRow({ user, index, onEdit, onDelete }) {
+  const deptClass = DEPT_STYLES[user.department] ?? 'bg-slate-100 text-slate-600 ring-1 ring-slate-200 hover:bg-slate-600 hover:text-white';
 
   return (
-    <tr className="hover:bg-gray-50 transition-colors">
-      <td className="px-4 py-3 text-gray-500 font-mono text-xs">{user.id}</td>
-      <td className="px-4 py-3">
-        <div className="flex items-center gap-2">
-          <Avatar firstName={user.firstName} lastName={user.lastName} />
-          <span className="font-medium text-gray-900">{user.firstName}</span>
+    <tr className="group hover:bg-violet-50/50 active:bg-violet-100/60 transition-all duration-150 border-l-4 border-transparent hover:border-violet-500 active:border-violet-700">
+      <td className="px-5 py-4">
+        <span className="text-xs font-mono font-semibold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md group-hover:bg-violet-100 group-hover:text-violet-600 transition-colors duration-150 select-none">
+          #{user.id}
+        </span>
+      </td>
+      <td className="px-5 py-4">
+        <div className="flex items-center gap-3">
+          <Avatar firstName={user.firstName} lastName={user.lastName} index={index} />
+          <span className="font-semibold text-slate-800 group-hover:text-violet-700 transition-colors duration-150">{user.firstName}</span>
         </div>
       </td>
-      <td className="px-4 py-3 text-gray-700">{user.lastName}</td>
-      <td className="px-4 py-3 text-gray-600 text-xs">{user.email}</td>
-      <td className="px-4 py-3">
-        <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium ${deptClass}`}>
+      <td className="px-5 py-4 text-slate-600 font-medium group-hover:text-slate-900 transition-colors duration-150">{user.lastName}</td>
+      <td className="px-5 py-4">
+        <div className="flex items-center gap-1.5">
+          <svg className="w-3.5 h-3.5 text-slate-400 flex-shrink-0 group-hover:text-violet-400 transition-colors duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span className="text-slate-500 text-xs group-hover:text-slate-700 transition-colors duration-150">{user.email}</span>
+        </div>
+      </td>
+      <td className="px-5 py-4">
+        <span className={`inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold cursor-default transition-all duration-200 active:scale-95 ${deptClass}`}>
           {user.department}
         </span>
       </td>
-      <td className="px-4 py-3">
+      <td className="px-5 py-4">
         <div className="flex items-center justify-end gap-2">
           <button
             onClick={() => onEdit(user)}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-indigo-600 border border-indigo-200 rounded-lg hover:bg-indigo-50 transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-violet-700 bg-violet-50 border border-violet-200 rounded-lg
+              hover:bg-violet-600 hover:text-white hover:border-violet-600 hover:shadow-lg hover:shadow-violet-200 hover:-translate-y-0.5
+              active:bg-violet-800 active:scale-95 active:translate-y-0 active:shadow-none
+              transition-all duration-150"
           >
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
@@ -52,7 +75,10 @@ export default function UserRow({ user, onEdit, onDelete }) {
           </button>
           <button
             onClick={() => onDelete(user.id)}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-red-600 border border-red-200 rounded-lg hover:bg-red-50 transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg
+              hover:bg-rose-600 hover:text-white hover:border-rose-600 hover:shadow-lg hover:shadow-rose-200 hover:-translate-y-0.5
+              active:bg-rose-800 active:scale-95 active:translate-y-0 active:shadow-none
+              transition-all duration-150"
           >
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}

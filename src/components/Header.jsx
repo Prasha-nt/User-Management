@@ -1,25 +1,32 @@
 export default function Header({ onAddUser }) {
   return (
-    <header className="bg-white border-b border-gray-200 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="bg-indigo-600 text-white rounded-lg p-2">
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+    <header className="bg-gradient-to-r from-slate-900 via-slate-800 to-violet-900 shadow-xl">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between">
+        <div className="flex items-center gap-4 group cursor-default select-none">
+          <div className="bg-violet-500 bg-opacity-30 border border-violet-400 border-opacity-40 rounded-xl p-2.5
+            group-hover:bg-opacity-50 group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-lg group-hover:shadow-violet-800
+            active:scale-95 active:rotate-0
+            transition-all duration-300">
+            <svg className="w-7 h-7 text-violet-200 group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8}
                 d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
           </div>
           <div>
-            <h1 className="text-xl font-bold text-gray-900 leading-tight">User Management</h1>
-            <p className="text-xs text-gray-500">Admin Dashboard</p>
+            <h1 className="text-xl font-bold text-white tracking-tight group-hover:text-violet-200 transition-colors duration-200">User Management</h1>
+            <p className="text-xs text-violet-300 mt-0.5 group-hover:text-violet-100 transition-colors duration-200">Admin Dashboard</p>
           </div>
         </div>
+
         <button
           onClick={onAddUser}
-          className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2 rounded-lg shadow-sm transition-colors"
+          className="flex items-center gap-2 bg-violet-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-violet-900/40
+            hover:bg-violet-400 hover:shadow-xl hover:shadow-violet-700/50 hover:-translate-y-1 hover:scale-105
+            active:bg-violet-700 active:scale-95 active:translate-y-0 active:shadow-md
+            transition-all duration-200"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
           </svg>
           Add User
         </button>
