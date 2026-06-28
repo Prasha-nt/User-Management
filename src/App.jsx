@@ -6,6 +6,7 @@ import UserTable from './components/UserTable';
 import Pagination from './components/Pagination';
 import UserForm from './components/UserForm';
 import ConfirmDelete from './components/ConfirmDelete';
+import CSVImport from './components/CSVImport';
 import LoadingSpinner from './components/LoadingSpinner';
 import ErrorAlert from './components/ErrorAlert';
 import { mapUser } from './utils/helpers';
@@ -30,6 +31,7 @@ export default function App() {
   const [showUserForm, setShowUserForm] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
   const [deleteTargetId, setDeleteTargetId] = useState(null);
+  const [showCSVImport, setShowCSVImport] = useState(false);
 
   useEffect(() => {
     setLoading(true);
@@ -130,6 +132,12 @@ export default function App() {
     }
   };
 
+  const handleCSVImport = (importedUsers) => {
+    const withIds = importedUsers.map((u, i) => ({ ...u, id: Date.now() + i }));
+    setUsers(prev => [...withIds, ...prev]);
+    setCurrentPage(1);
+  };
+
   const handleDeleteConfirm = async () => {
     try {
       await deleteUser(deleteTargetId);
@@ -145,7 +153,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <Header onAddUser={() => { setSelectedUser(null); setShowUserForm(true); }} />
+      <Header
+        onAddUser={() => { setSelectedUser(null); setShowUserForm(true); }}
+        onImportCSV={() => setShowCSVImport(true)}
+      />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {actionError && (
@@ -235,6 +246,13 @@ export default function App() {
         <ConfirmDelete
           onConfirm={handleDeleteConfirm}
           onCancel={() => setDeleteTargetId(null)}
+        />
+      )}
+
+      {showCSVImport && (
+        <CSVImport
+          onImport={handleCSVImport}
+          onClose={() => setShowCSVImport(false)}
         />
       )}
     </div>
