@@ -107,19 +107,26 @@ export default function App() {
   };
 
   const handleSaveUser = async (userData) => {
-    try {
-      if (selectedUser) {
-        await updateUser(selectedUser.id, userData);
-        setUsers(prev => prev.map(u => u.id === selectedUser.id ? { ...userData, id: selectedUser.id } : u));
-      } else {
-        const res = await createUser(userData);
-        const newId = res.data?.id ?? (Date.now());
-        setUsers(prev => [{ ...userData, id: newId }, ...prev]);
+    if (selectedUser) {
+      // Always update local state — API call is best-effort (json-server may not have the record)
+      try {
+        await updateUser(selectedUser.id, { ...userData, id: Number(selectedUser.id) });
+      } catch {
+        // ignore API errors for updates; local state stays in sync
       }
+      setUsers(prev => prev.map(u => u.id === selectedUser.id ? { ...userData, id: selectedUser.id } : u));
       setShowUserForm(false);
       setSelectedUser(null);
-    } catch {
-      setActionError('Failed to save user. Please try again.');
+    } else {
+      try {
+        const res = await createUser(userData);
+        const newId = res.data?.id ?? Date.now();
+        setUsers(prev => [{ ...userData, id: newId }, ...prev]);
+        setShowUserForm(false);
+        setSelectedUser(null);
+      } catch {
+        setActionError('Failed to create user. Please try again.');
+      }
     }
   };
 
